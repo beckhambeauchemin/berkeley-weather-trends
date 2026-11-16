@@ -14,6 +14,10 @@ weather_daily <- function(latitude = 37.87, longitude = -122.27,
       !is.numeric(longitude) || length(longitude) != 1) {
     stop("`latitude` and `longitude` must each be a single number.", call. = FALSE)
   }
+  
+  if (as.Date(start_date) > as.Date(end_date)) {
+  stop("`start_date` must not be after `end_date`.", call. = FALSE)
+  }
 
   body <- httr2::request("https://archive-api.open-meteo.com/v1/archive") |>
     httr2::req_url_query(
@@ -23,6 +27,7 @@ weather_daily <- function(latitude = 37.87, longitude = -122.27,
       .multi = "comma",
       timezone = "auto"
     ) |>
+    httr2::req_error(body = function(resp) httr2::resp_body_json(resp)$reason) |>
     httr2::req_perform() |>
     httr2::resp_body_json(simplifyVector = TRUE)
 
