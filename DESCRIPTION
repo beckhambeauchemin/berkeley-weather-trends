@@ -1,9 +1,17 @@
-Package: yourpackagename
-Title: Your Title Here
+Package: weatherapi
+Title: Open-Meteo Historical Weather Data
 Version: 0.1.0
 Authors@R: 
-    person("Your", "Name", , "you@berkeley.edu", role = c("aut", "cre"))
-Description: Your one-paragraph description here.
+    person("Beckham", "Beauchemin", , "beckham.beauchemin@berkeley.edu", role = c("aut", "cre"))
+Description: Uses the Open-Meteo historical weather API to get daily temperatures for any location, and summarizes them by month and year.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
+Imports: 
+    dplyr,
+    httr2,
+    lubridate,
+    rlang
+Config/roxygen2/version: 8.1.1
+Depends: 
+    R (>= 4.1.0)

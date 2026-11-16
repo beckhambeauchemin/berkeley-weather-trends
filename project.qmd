@@ -1,6 +1,6 @@
 ---
-title: yourpackagename
-author: Your Name Here
+title: weatherapi
+author: Beckham Beauchemin
 format: gfm
 output-file: README.md
 knitr:
