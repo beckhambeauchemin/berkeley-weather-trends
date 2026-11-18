@@ -45,6 +45,9 @@ on GitHub.
 #| include: false
 devtools::load_all()
 # Load the other packages you use here.
+devtools::load_all()
+library(dplyr)
+library(ggplot2)
 ```
 
 ## Overview

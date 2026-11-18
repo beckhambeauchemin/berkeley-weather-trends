@@ -8,9 +8,9 @@
 A data frame with 1,110 rows and 4 columns:
 \describe{
 \item{date}{Date}
-\item{tmax}{Daily maximum 2 m air temperature, degrees Celsius}
-\item{tmin}{Daily minimum 2 m air temperature, degrees Celsius}
-\item{tmean}{Daily mean 2 m air temperature, degrees Celsius}
+\item{tmax}{Daily maximum 2m air temperature, degrees Celsius}
+\item{tmin}{Daily minimum 2m air temperature, degrees Celsius}
+\item{tmean}{Daily mean 2m air temperature, degrees Celsius}
 }
 }
 \source{
