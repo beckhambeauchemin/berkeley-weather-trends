@@ -83,7 +83,6 @@ weather_daily(start_date = "2020-09-01", end_date = "2020-09-07")
 ```
 Notice the jump on September 5th. That is the start of a heat wave.
 
-
 - `weather_monthly()` summarizes the daily data by year. You choose the month and which temperature to average.
 
 ```{r}
@@ -97,6 +96,12 @@ weather_monthly(d, month = 9, column = "tmax")
    year avg_temp n_days
   <dbl>    <dbl>  <int>
 1  2020     27.1     30
+```
+
+- `berkeley_septembers` shows daily September temperatures from 1990 to 2026.
+
+```{r}
+head(berkeley_septembers)
 ```
 
 ## Analysis
@@ -130,7 +135,7 @@ summary(fit)$coefficients
 confint(fit)
 ```
 
-But this doesn't tell the whole story. This shows a trend in the average temperature, but it is also valuable to track the high temperatures of heat waves. To evaluate the heat waves, I counted the days each year with a high of at least 35°C (95°F). From the graph you can tell that there are significantly more very hot days in more recent times (1990-2007 had 8 days above 35°C while 2008-2026 had 19 in comparison). The last line shows that there have been 4 days over 40°C and they have all been in the last decade.
+But this doesn't tell the whole story. This shows a trend in the average temperature, but it is also valuable to track the high temperatures of heat waves. To evaluate the heat waves, I counted the days each year with a high of at least 35°C (95°F). From the graph you can tell that there are more very hot days in more recent times (1990-2007 had 8 days above 35°C while 2008-2026 had 19 in comparison). The last line shows that there have been 4 days over 40°C and they have all been in the last decade.
 
 ```{r}
 #| label: fig-hot-days
@@ -147,21 +152,31 @@ ggplot(hot, aes(x = year, y = hot_days)) +
 berkeley_septembers |> filter(tmax >= 40)
 ```
 
+One limitation of this analysis is that the temperatures come from historical weather data for one location in Berkeley, so they may not represent temperatures across the whole city. The analysis also only looks at September, meaning trends during other months could be different.
+
 ## Testing
 
 The tests check what each function promises, not exact temperatures. A temperature can be revised later, but the shape of the output should stay the same.
 
-For `weather_daily()`, the tests check that:
-- the columns have the right names and types,
-- a 30-day range returns 30 rows, every date falls in the range, and `tmin` is never above `tmax`,
-- a one-day range and a range ending yesterday both work,
-- a non-numeric latitude, more than one latitude, and a reversed date range each give a clear error.
+**Typical inputs**
 
-For `weather_monthly()`, the tests check that:
-- the output has the documented columns and one row per year,
-- the average lies between the daily minimum and maximum,
-- a month with no data returns zero rows,
-- an unknown column gives an error.
+For `weather_daily()`, I tested that:
+- the output has the correct column names and types
+- a 30-day range returns 30 rows, the dates are within the requested range, and `tmin` never exceeds `tmax`
+
+For `weather_monthly()`, I tested that:
+- the output has the documented columns and one row per year
+- the average temperature falls between the daily minimum and maximum
+
+**Edge cases**
+
+- `weather_daily()` works with a one-day range and a range ending yesterday
+- `weather_monthly()` returns zero rows when the requested month has no data
+
+**Errors**
+
+- `weather_daily()` gives a clear error for a non-numeric latitude, multiple latitudes, and a reversed date range
+- `weather_monthly()` gives an error when an unknown temperature column is requested
 
 **The bug.** While trying inputs I had not planned for, I ran `weather_daily()` with the end date before the start date. It failed with only `HTTP 400 Bad Request`. That message tells the user nothing. I added a check to `weather_daily()` that stops with "`start_date` must not be after `end_date`" and the test passed.
 
