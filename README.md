@@ -1,38 +1,12 @@
 # weatherapi
 Beckham Beauchemin
 
-<!--
-About this file
-&#10;This file renders to README.md, your repo's front page on GitHub. Render it
-with the Preview button (or `quarto render project.qmd`), then commit and
-push project.qmd, README.md, and man/figures/ (your plots). Change `title`
-to your package's name, and leave the rest of the YAML as it is.
-&#10;Fill in the five sections below as Part 5 of the assignment describes.
-Give each plot's chunk a `fig-cap`: it becomes the plot's alt text.
-&#10;The setup chunk loads your package with load_all(), so the README uses
-your latest code. Load your other packages there too.
-&#10;The README must render without the API: offline, and without a key. Your
-analysis uses the data set you stored in Part 3. For anything that calls
-the API, and for test() and check(), run it at the console, show the code
-with `eval: false`, and paste the output below it in a plain code block:
-&#10;
-    ::: {.cell}
-    &#10;    ```{.r .cell-code}
-    your_function("input")
-    ```
-    :::
-&#10;
-    ```
-    [the output you got at the console]
-    ```
-&#10;Never put an API key in this file. Comments like this one don't show up
-on GitHub.
--->
+*Developed for UC Berkeley STAT 133 (Fall 2026).*
 
 ## Overview
 
 weatherapi is an R package that pulls historical weather data from
-Open-Meteo, a free weather API. I built it to answer one question. Are
+Open-Meteo, a free weather API. I built it to answer one question: Are
 Berkeley’s Septembers getting hotter?
 
 The package has two functions. `weather_daily()` returns daily high,
@@ -41,11 +15,16 @@ low, and mean temperatures for any location and date range.
 month. The package also includes `berkeley_septembers`, a data set of
 daily September temperatures from 1990 to 2026.
 
+**What I found:** The average September temperature did not show a clear
+increase over the years I studied. But when I looked at particularly hot
+days, more of them appeared in the later years of the dataset. I explain
+both results below.
+
 ## Installation
 
 ``` r
 # install.packages("remotes")
-remotes::install_github("berkeley-stat133-projects/Project5-beckham.beauchemin")
+remotes::install_github("beckhambeauchemin/berkeley-weather-trends")
 ```
 
 ## Usage
@@ -103,7 +82,7 @@ head(berkeley_septembers)
 
 I started with the average. Each point below is one year’s mean
 September temperature. The blue line is the linear trend. We can see
-that the line has a slight decrease overtime, but stays within the
+that the line has a slight decrease over time, but stays within the
 18-19°C range. To test how much we can trust this result, I fit a
 regression. The data shows that the 1990s averaged 18.3°C and the years
 2017 to 2026 averaged 18.1°C. The trend is -0.006°C per year (p = 0.68).
@@ -170,9 +149,9 @@ temperature, but it is also valuable to track the high temperatures of
 heat waves. To evaluate the heat waves, I counted the days each year
 with a high of at least 35°C (95°F). From the graph you can tell that
 there are more very hot days in more recent times (1990-2007 had 8 days
-above 35°C while 2008-2026 had 19 in comparison). The last line shows
-that there have been 4 days over 40°C and they have all been in the last
-decade.
+at or above 35°C while 2008-2026 had 19 in comparison). The last line
+shows that there have been 4 days over 40°C and they have all been in
+the last decade.
 
 ``` r
 hot <- berkeley_septembers |>
@@ -208,6 +187,15 @@ represent temperatures across the whole city. The analysis also only
 looks at September, meaning trends during other months could be
 different.
 
+I also used Open-Meteo’s default historical data rather than selecting
+the same weather model for every year. This matters because the model
+supplying the data can change over time, which makes long-term climate
+comparisons less certain. I kept the original data for this project, so
+I would treat these findings as an exploration of the dataset, not a
+definitive conclusion about climate change. I also did not run a
+statistical test on the number of very hot days; those counts describe
+what I found in the data.
+
 ## Testing
 
 The tests check what each function promises, not exact temperatures. A
@@ -216,13 +204,16 @@ stay the same.
 
 **Typical inputs**
 
-For `weather_daily()`, I tested that: - the output has the correct
-column names and types - a 30-day range returns 30 rows, the dates are
-within the requested range, and `tmin` never exceeds `tmax`
+For `weather_daily()`, I tested that:
 
-For `weather_monthly()`, I tested that: - the output has the documented
-columns and one row per year - the average temperature falls between the
-daily minimum and maximum
+- the output has the correct column names and types
+- a 30-day range returns 30 rows, the dates are within the requested
+  range, and `tmin` never exceeds `tmax`
+
+For `weather_monthly()`, I tested that:
+
+- the output has the documented columns and one row per year
+- the average temperature falls between the daily minimum and maximum
 
 **Edge cases**
 
@@ -268,3 +259,17 @@ devtools::check()
     Duration: 14.1s
 
     0 errors ✔ | 0 warnings ✔ | 0 notes ✔
+
+## Data source and project context
+
+The historical temperature data come from [Open-Meteo’s Historical
+Weather API](https://open-meteo.com/en/docs/historical-weather-api). The
+analysis uses the saved dataset in `data/berkeley_septembers.rda`, so
+the figures do not depend on a live API request. The original
+data-generation script is in `data-raw/berkeley_septembers.R`. For data
+reuse, credit Open-Meteo under its [CC BY 4.0 attribution
+terms](https://open-meteo.com/en/terms).
+
+I completed this project for STAT 133: Concepts in Computing with Data
+at UC Berkeley in Fall 2026. I kept the original functions, analysis,
+and testing results here to show the work I submitted.
